@@ -1,0 +1,8 @@
+# NOTE: dist/ is intentionally committed — Cloudflare Pages may serve it directly.
+node_modules/
+.vite/
+*.local
+.DS_Store
+Thumbs.db
+.env
+.env.*

@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -6,16 +6,39 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f5f4f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#070707" media="(prefers-color-scheme: dark)" />
     <meta
       name="description"
       content="Akhil Patyal is a Full-Stack Developer working with React.js, Node.js and the MERN stack in New Delhi, India."
     />
     <title>Akhil Patyal — Full-Stack Developer</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <!-- TODO: replace akhilpatyal.com with your real deployed domain, and add assets/og-cover.png (1200x630). -->
+    <link rel="canonical" href="https://akhilpatyal.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Akhil Patyal" />
+    <meta property="og:title" content="Akhil Patyal — Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="Full-Stack Developer with 2 years of production experience across React.js and the MERN stack. Based in New Delhi, India."
+    />
+    <meta property="og:url" content="https://akhilpatyal.com/" />
+    <meta property="og:image" content="https://akhilpatyal.com/assets/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Akhil Patyal — Full-Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Full-Stack Developer with 2 years of production experience across React.js and the MERN stack."
+    />
+    <meta name="twitter:image" content="https://akhilpatyal.com/assets/og-cover.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link
@@ -86,9 +109,10 @@
         >
         <nav class="desktop-nav" aria-label="Main navigation">
           <a href="#home">Home</a><a href="#about">About</a
-          ><a href="#expertise">Expertise</a><a href="#work">Selected Work</a
+          ><a href="#expertise">Expertise</a><a href="#work">Work</a
+          ><a href="#certificates">Certificates</a
           ><a href="#playground">Playground</a
-          ><a href="#certificates">Certificates</a>
+          ><a href="#journey">Journey</a>
         </nav>
         <div class="header-right">
           <span class="availability"><i></i> Full Stack Developer</span
@@ -111,12 +135,14 @@
           <span aria-hidden="true">×</span>
         </button>
         <nav aria-label="Mobile navigation">
-          <a href="#home">Home <span>01</span></a
-          ><a href="#about">About <span>02</span></a
-          ><a href="#expertise">Expertise <span>03</span></a
-          ><a href="#work">Selected Work <span>04</span></a
-          ><a href="#playground">Playground <span>05</span></a
-          ><a href="#contact">Let’s Talk <span>06</span></a>
+          <a href="#home">Home</a
+          ><a href="#about">About</a
+          ><a href="#expertise">Expertise</a
+          ><a href="#work">Work</a
+          ><a href="#certificates">Certificates</a
+          ><a href="#playground">Playground</a
+          ><a href="#journey">Journey</a
+          ><a href="#contact">Let’s Talk</a>
         </nav>
         <p>NEW DELHI, INDIA · AAJNEETI CONNECT</p>
       </div>
@@ -163,15 +189,14 @@
             <div class="hero__actions">
               <a class="button button--dark magnetic" href="#work"
                 >Explore my work <span>↘</span></a
-              ><a class="text-link" href="#contact"
-                >Let’s connect <span>↗</span></a
+              ><a
+                class="text-link"
+                href="assets/Akhil_Patyal_Resume.pdf"
+                download
+                >Download résumé <span>↓</span></a
               >
             </div>
           </div>
-          <div class="hero__side-note">
-            REACT.JS<br />NODE.JS<br /><span>·</span> MERN STACK
-          </div>
-         
           <div class="hero__ticker">
             <span>NEW DELHI, INDIA</span><span>REACT.JS · REDUX TOOLKIT</span
             ><span>NODE.JS · REST APIS</span><span>AAJNEETI CONNECT</span>
@@ -353,27 +378,27 @@
             <p>Production projects from my frontend and full-stack work.</p>
           </div>
           <div class="project-grid">
-            <article class="project project--wide" data-project="Enterprise CRM Platform" data-image="assets/crmone.jpg" data-description="Production CRM with 12+ interconnected modules used by 200+ active users." data-technologies="React.js, Redux Toolkit, Tailwind CSS, REST APIs">
+            <article class="project project--wide" data-project="Enterprise CRM Platform" data-image="assets/crmone.webp" data-description="Production CRM with 12+ interconnected modules used by 200+ active users." data-technologies="React.js, Redux Toolkit, Tailwind CSS, REST APIs">
               <div class="project__visual project-image-only" role="img" aria-label="Enterprise CRM project screenshot"></div>
               <div class="project__meta"><span>01 / PRODUCTION CRM</span><span class="project__technologies">React.js · Redux Toolkit · Tailwind CSS · REST APIs</span></div>
               <h3>Enterprise CRM Platform</h3>
               <p class="project__description">Production CRM with 12+ interconnected modules for leads, accounts, projects, tasks and meetings, used by 200+ active users.</p>
             </article>
-            <article class="project" data-project="Jenika Ventures" data-image="assets/jenikaventures.png" data-description="Frontend design and development for the Jenika Ventures real estate website." data-technologies="Frontend Design, Responsive Development" data-live-url="https://www.jenikaventures.com/">
+            <article class="project" data-project="Jenika Ventures" data-image="assets/jenikaventures.webp" data-description="Frontend design and development for the Jenika Ventures real estate website." data-technologies="Frontend Design, Responsive Development" data-live-url="https://www.jenikaventures.com/">
               <div class="project__visual project-site-preview" aria-label="Jenika Ventures full-page website preview"><span class="project-visit" aria-hidden="true">↗</span></div>
               <div class="project__meta"><span>02 / REAL ESTATE</span><span class="project__technologies">Frontend Design · Responsive Development</span></div>
               <h3>Jenika Ventures</h3>
               <p class="project__description">Frontend design and development for a real estate brand website.</p>
               <div class="project__links"></div>
             </article>
-            <article class="project" data-project="Sunbeam School Ballia" data-image="assets/sunbeam.png" data-description="Frontend design and development for the Sunbeam School Ballia website." data-technologies="Frontend Design, Responsive Development" data-live-url="https://sunbeamballia.edu.in/">
+            <article class="project" data-project="Sunbeam School Ballia" data-image="assets/sunbeam.webp" data-description="Frontend design and development for the Sunbeam School Ballia website." data-technologies="Frontend Design, Responsive Development" data-live-url="https://sunbeamballia.edu.in/">
               <div class="project__visual project-site-preview" aria-label="Sunbeam School Ballia full-page website preview"><span class="project-visit" aria-hidden="true">↗</span></div>
               <div class="project__meta"><span>03 / EDUCATION</span><span class="project__technologies">Frontend Design · Responsive Development</span></div>
               <h3>Sunbeam School Ballia</h3>
               <p class="project__description">Frontend design and development for a school website serving students, families and staff.</p>
               <div class="project__links"></div>
             </article>
-            <article class="project" data-project="The Woods Barog" data-image="assets/woodsbarog.png" data-description="Frontend design and development for The Woods Barog residences website." data-technologies="Frontend Design, Responsive Development" data-live-url="https://woodsbarog.com/">
+            <article class="project" data-project="The Woods Barog" data-image="assets/woodsbarog.webp" data-description="Frontend design and development for The Woods Barog residences website." data-technologies="Frontend Design, Responsive Development" data-live-url="https://woodsbarog.com/">
               <div class="project__visual project-site-preview" aria-label="The Woods Barog full-page website preview"><span class="project-visit" aria-hidden="true">↗</span></div>
               <div class="project__meta"><span>04 / HOSPITALITY &amp; REAL ESTATE</span><span class="project__technologies">Frontend Design · Responsive Development</span></div>
               <h3>The Woods Barog</h3>
@@ -381,7 +406,7 @@
               <div class="project__links"></div>
             </article>
             <article class="project" data-project="Garrison Grove" data-image="" data-description="Frontend design and development for the Garrison Grove interior design website." data-technologies="Frontend Design, Responsive Development" data-live-url="https://garrisongrove.com/">
-              <div class="project__visual project-site-preview project-site-preview--pending" aria-label="Garrison Grove website preview"><span class="project-preview-fallback">FULL-PAGE PREVIEW<br />SCREENSHOT PENDING</span><span class="project-visit" aria-hidden="true">↗</span></div>
+              <div class="project__visual project-site-preview project-site-preview--pending" aria-label="Garrison Grove website preview"><span class="project-preview-fallback">GARRISON GROVE<br /><b>VISIT LIVE SITE ↗</b></span><span class="project-visit" aria-hidden="true">↗</span></div>
               <div class="project__meta"><span>05 / INTERIOR DESIGN</span><span class="project__technologies">Frontend Design · Responsive Development</span></div>
               <h3>Garrison Grove</h3>
               <p class="project__description">Frontend design and development for an interior design studio website.</p>
@@ -393,7 +418,7 @@
 
         <section class="certificates section-pad" id="certificates">
           <div class="section-kicker">
-            <span>05 / CONTINUOUS LEARNING</span
+            <span>04 / CONTINUOUS LEARNING</span
             ><span>BOOTCAMPS &amp; CERTIFICATES</span>
           </div>
           <div class="certificates__intro">
@@ -459,8 +484,8 @@
             </a>
             <a
               class="certificate-card certificate-card--dark"
-              href="assets/certificates/DSA-certificate.png"
-              data-certificate="DSA-certificate.png"
+              href="assets/certificates/DSA-certificate.webp"
+              data-certificate="DSA-certificate.webp"
               aria-label="Open Data Structures and Algorithms certificate image"
             >
               <div
@@ -468,7 +493,7 @@
                 aria-hidden="true"
               >
                 <img
-                  src="assets/certificates/DSA-certificate.png"
+                  src="assets/certificates/DSA-certificate.webp"
                   alt=""
                   loading="lazy"
                 /><span class="certificate-card__index">05 / COURSE</span>
@@ -484,7 +509,7 @@
 
         <section class="playground section-pad" id="playground">
           <div class="section-kicker">
-            <span>04 / JUST FOR THE JOY OF IT</span><span>INTERACTION LAB</span>
+            <span>05 / JUST FOR THE JOY OF IT</span><span>INTERACTION LAB</span>
           </div>
           <div class="playground__top">
             <h2 class="display-heading">
@@ -569,6 +594,24 @@
                 For project and professional inquiries, reach out by email or
                 phone.
               </p>
+              <ul class="contact__direct">
+                <li>
+                  <span>EMAIL</span
+                  ><a href="mailto:akhilpatyal49@gmail.com"
+                    >akhilpatyal49@gmail.com</a
+                  >
+                </li>
+                <li>
+                  <span>PHONE</span
+                  ><a href="tel:+918091778349">+91 80917 78349</a>
+                </li>
+                <li>
+                  <span>RESUME</span
+                  ><a href="assets/Akhil_Patyal_Resume.pdf" download
+                    >Download PDF ↓</a
+                  >
+                </li>
+              </ul>
             </div>
             <nav class="contact-profiles" aria-label="Contact and social profiles">
               <a class="contact-profile" data-profile-card href="tel:8091778349" aria-label="Call Akhil" title="Contact">
