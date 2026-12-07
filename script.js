@@ -148,7 +148,7 @@
       gsap.registerPlugin(ScrollTrigger);
       gsap.to('.hero__title', { yPercent: 12, scale: .93, opacity: .28, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
       gsap.to('.hero__orbital', { yPercent: 24, rotate: 15, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-      gsap.utils.toArray('.section-kicker, .display-heading, .about__copy, .expertise-item, .project, .playground__top, .certificate-card, .certificates__intro, .timeline-item, .contact__main').forEach((el) => {
+      gsap.utils.toArray('.section-kicker, .display-heading, .about__copy, .expertise-item, .project, .certificate-card, .certificates__intro, .timeline-item, .contact__main').forEach((el) => {
         gsap.from(el, { y: 28, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
       });
       gsap.to('.timeline__line i', { height: '100%', ease: 'none', scrollTrigger: { trigger: '.timeline', start: 'top 72%', end: 'bottom 65%', scrub: true } });
@@ -325,20 +325,6 @@
     document.querySelectorAll('.project__visual[href]').forEach((visual) => {
       visual.addEventListener('pointerenter', () => cursor?.classList.add('is-active'));
       visual.addEventListener('pointerleave', () => cursor?.classList.remove('is-active'));
-    });
-    const play = document.querySelector('.playground__canvas');
-    play?.addEventListener('pointermove', (event) => {
-      const rect = play.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - .5;
-      const y = (event.clientY - rect.top) / rect.height - .5;
-      play.querySelector('.play-shape--ring').style.transform = `translate(${x * 38}px, ${y * 28}px) rotate(${x * 15}deg)`;
-      play.querySelector('.play-shape--cube').style.transform = `translate(${x * -25}px, ${y * 22}px) rotateX(${30 + y * 20}deg) rotateY(${40 + x * 30}deg)`;
-      play.querySelector('.play-shape--sphere').style.transform = `translate(${x * 46}px, ${y * -30}px)`;
-      play.querySelector('.play-crosshair').style.transform = `translate(calc(-50% + ${x * -15}px), calc(-50% + ${y * -12}px)) skew(${x * 5}deg)`;
-    });
-    play?.addEventListener('pointerleave', () => {
-      play.querySelectorAll('.play-shape').forEach((shape) => { shape.style.transform = ''; });
-      play.querySelector('.play-crosshair').style.transform = '';
     });
   }
 
