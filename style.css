@@ -360,3 +360,38 @@ html{scroll-padding-top:65px}
   .hero .hero__typing-line{font-size:min(7.2vw,11svh)}
   .hero .hero__bottom{margin-top:24px}
 }
+
+/* Original hero orbit */
+.hero__orbital{position:absolute;width:min(39vw,510px,68svh);aspect-ratio:1;right:6%;top:47%;translate:0 -50%;z-index:1;opacity:.43;pointer-events:none;filter:drop-shadow(0 0 38px #ff493533)}
+.orbital{position:absolute;border:1px solid #ffffff36;border-radius:50%;inset:5%;transform:rotate(-34deg) scaleY(.47)}
+.orbital--two{inset:13%;transform:rotate(52deg) scaleY(.54);border-color:#ff493555}
+.orbital__core{position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ff735f 0,#b62a1b 42%,#210c0a 100%);box-shadow:inset -13px -15px 24px #0008,0 32px 65px #ff493522;display:grid;place-items:center}
+.orbital__core:after{content:"";position:absolute;inset:14%;border:1px solid #ffffffbb;border-radius:50%}
+.orbital__core span{font:500 min(5.8vw,76px,10svh)/1 var(--display);color:#ffffffa6}
+.particle{position:absolute;width:7px;height:7px;border-radius:50%;background:#ff4935;box-shadow:0 0 20px #ff493599}
+.particle--a{top:13%;left:32%}
+.particle--b{right:4%;top:56%;width:5px;height:5px}
+.particle--c{bottom:10%;left:19%;width:4px;height:4px;background:#fff}
+@media(max-width:1000px){.hero__orbital{right:0;width:44vw}}
+@media(max-width:700px){.hero__orbital{position:relative;align-self:flex-end;width:min(46vw,20svh);right:0;top:auto;translate:0;flex:none;margin-block:-30px -8px;opacity:.55}.orbital__core span{font-size:min(7vw,3svh)}}
+@media(prefers-reduced-motion:no-preference){
+  .orbital--one{animation:hero-orbit 28s linear infinite}
+  .orbital--two{animation:hero-orbit 34s linear infinite reverse}
+  .orbital__core{animation:hero-float 3.2s ease-in-out infinite alternate}
+  .particle--a{animation:hero-float 3s ease-in-out infinite alternate-reverse}
+}
+@keyframes hero-orbit{to{rotate:1turn}}
+@keyframes hero-float{to{translate:0 -10px}}
+
+.footer .footer__main{grid-template-columns:1fr 1.45fr 1fr;gap:4vw}
+.footer .contact__direct{width:100%;margin:0}
+.footer .contact__direct li{border-color:#d8d5cf}
+.footer .contact__direct li span,.footer .contact__direct li a:hover{color:#ad3425}
+.footer .contact__direct li a{color:#171614;overflow-wrap:anywhere}
+@media(max-width:1100px){
+  .footer .footer__main{grid-template-columns:1fr 1.45fr}
+  .footer__cta{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .footer .footer__main{grid-template-columns:1fr;gap:32px}
+}
