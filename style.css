@@ -344,4 +344,9 @@ body{background:#070707;color:#f5f4f1}
 /* --- 15. Hero: rounded bottom corners, so it reads as a card on the page --- */
 /* .hero already has overflow:hidden, so the ticker's corners get clipped too.
    The page background behind is --paper, which is what shows in the cutaway. */
-.hero{border-bottom-left-radius:clamp(26px,3.4vw,56px);border-bottom-right-radius:clamp(26px,3.4vw,56px)}
+.hero{border-bottom-left-radius:clamp(40px,7vw,120px);border-bottom-right-radius:clamp(40px,7vw,120px)}
+
+/* body is #070707, so the hero's rounded cutaway was revealing black on black.
+   Every <main> section paints its own opaque background, so a paper layer on
+   main itself is only ever visible through that cutaway. */
+main{background:var(--paper)}
