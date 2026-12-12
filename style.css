@@ -150,12 +150,9 @@ body{background:#070707;color:#f5f4f1}
 
 /* AP monogram wordmark */
 .brand--header,.brand--footer{display:inline-flex;align-items:center;gap:11px;white-space:nowrap}
-.brand__mark{display:block;width:38px;height:38px;flex:none;transition:transform .35s cubic-bezier(.22,1,.36,1)}
-.brand:hover .brand__mark{transform:rotate(-5deg) scale(1.04)}
 .brand__name{display:flex;align-items:baseline;gap:5px;font:700 17px/.95 'Manrope',sans-serif;letter-spacing:-.065em;text-transform:uppercase}
-.brand--footer .brand__mark{width:46px;height:46px}
 .brand--footer .brand__name{font-size:20px}
-@media(max-width:700px){.brand__mark{width:35px;height:35px}.brand__name{font-size:15px}}
+@media(max-width:700px){.brand__name{font-size:15px}}
 
 /* Footer closing panel */
 .footer{padding-top:50px;padding-bottom:20px;background:radial-gradient(ellipse at 62% 40%,#24100d 0,transparent 39%),#080808}
@@ -340,8 +337,8 @@ body{background:#070707;color:#f5f4f1}
 .footer .footer__bottom a:hover{color:var(--accent)}
 .footer .footer__links a{color:#171614;border-bottom-color:#c9c5bd}
 /* --- 14. Logo: single "AKHIL" wordmark beside the A monogram --- */
-.brand .brand__name{display:inline-block;font:700 19px/1 'Manrope',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#f5f4f1}
-.brand--footer .brand__name{font-size:22px}
+.brand .brand__name{display:inline-block;font:700 21px/1 'Manrope',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#f5f4f1}
+.brand--footer .brand__name{font-size:25px}
 .footer .brand .brand__name{color:#171614}
 @media(max-width:700px){.brand .brand__name{font-size:16px;letter-spacing:.06em}}
 
