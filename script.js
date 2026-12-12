@@ -137,17 +137,11 @@
 
   function animateHero() {
     if (prefersReduced || !window.gsap) return;
-    gsap.from('.hero__eyebrow', { y: 14, opacity: 0, duration: .7, delay: .16, ease: 'power3.out' });
     gsap.from('.hero__title > span:not(.visually-hidden)', { yPercent: 110, opacity: 0, duration: 1.1, stagger: .13, delay: .2, ease: 'power4.out' });
     gsap.from('.hero__intro, .hero__actions, .scroll-cue', { y: 18, opacity: 0, duration: .8, stagger: .12, delay: .65, ease: 'power3.out' });
-    gsap.to('.orbital--one', { rotation: 326, duration: 28, repeat: -1, ease: 'none' });
-    gsap.to('.orbital--two', { rotation: -308, duration: 34, repeat: -1, ease: 'none' });
-    gsap.to('.orbital__core', { y: -10, duration: 3.2, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-    gsap.to('.particle--a', { y: -15, x: 10, duration: 3, repeat: -1, yoyo: true, ease: 'sine.inOut' });
     if (window.ScrollTrigger) {
       gsap.registerPlugin(ScrollTrigger);
       gsap.to('.hero__title', { yPercent: 12, scale: .93, opacity: .28, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-      gsap.to('.hero__orbital', { yPercent: 24, rotate: 15, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
       gsap.utils.toArray('.section-kicker, .display-heading, .about__copy, .expertise-item, .project, .certificate-card, .certificates__intro, .timeline-item, .contact__main').forEach((el) => {
         gsap.from(el, { y: 28, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
       });
@@ -280,17 +274,8 @@
   window.addEventListener('scroll', updateHeader, { passive: true });
   updateHeader();
 
-  // Pointer parallax and magnetic button response are desktop-only.
-  const hero = document.querySelector('.hero');
+  // Magnetic button response is desktop-only.
   if (!prefersReduced && matchMedia('(pointer:fine)').matches) {
-    hero?.addEventListener('pointermove', (event) => {
-      const bounds = hero.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - .5;
-      const y = (event.clientY - bounds.top) / bounds.height - .5;
-      const orb = document.querySelector('.hero__orbital');
-      if (orb) orb.style.transform = `translate(${x * 16}px, ${y * 14}px)`;
-    });
-    hero?.addEventListener('pointerleave', () => { const orb = document.querySelector('.hero__orbital'); if (orb) orb.style.transform = ''; });
     document.querySelectorAll('.magnetic').forEach((button) => {
       button.addEventListener('pointermove', (event) => {
         const rect = button.getBoundingClientRect();
