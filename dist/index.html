@@ -15,8 +15,6 @@
     <title>Akhil Patyal — Full-Stack Developer</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <!-- TODO: replace akhilpatyal.com with your real deployed domain, and add assets/og-cover.png (1200x630). -->
-    <link rel="canonical" href="https://akhilpatyal.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Akhil Patyal" />
     <meta property="og:title" content="Akhil Patyal — Full-Stack Developer" />
@@ -24,8 +22,7 @@
       property="og:description"
       content="Full-Stack Developer with 2 years of production experience across React.js and the MERN stack. Based in New Delhi, India."
     />
-    <meta property="og:url" content="https://akhilpatyal.com/" />
-    <meta property="og:image" content="https://akhilpatyal.com/assets/og-cover.png" />
+    <meta property="og:image" content="assets/og-cover.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -34,44 +31,16 @@
       name="twitter:description"
       content="Full-Stack Developer with 2 years of production experience across React.js and the MERN stack."
     />
-    <meta name="twitter:image" content="https://akhilpatyal.com/assets/og-cover.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    />
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
-      defer
-    ></script>
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
-      defer
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"
-      defer
-    ></script>
-    <script type="module" crossorigin src="./assets/index-CWG6CmyU.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Y1SxmIAh.css">
+    <meta name="twitter:image" content="assets/og-cover.png" />
+    <link rel="preload" href="./assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Person","name":"Akhil Patyal","jobTitle":"Full-Stack Developer","sameAs":["https://github.com/Akhilpatyal","https://linkedin.com/in/akhilpatyal"]}
+    </script>
+    <script type="module" crossorigin src="./assets/index-PDUcO2lJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DWFPCweT.css">
   </head>
   <body>
-    <div id="root"></div>
-    <template id="site-content">
-    <div class="loader" aria-hidden="true">
-      <div class="loader__top">
-        <span class="loader__mark">A.</span
-        ><span class="loader__count">00</span>
-      </div>
-      <div class="loader__rule"><span></span></div>
-      <span class="loader__caption">DESIGNING THE EXPERIENCE</span>
-    </div>
-    <div class="site-shell">
+    <div class="site-shell is-visible">
       <header class="site-header" id="top">
         <a class="brand brand--header" href="#home" aria-label="Akhil — home"
           ><span class="brand__name">Akhil</span></a
@@ -151,6 +120,13 @@
               >
             </div>
           </div>
+          <a class="scroll-cue" href="#about">
+            SCROLL DOWN
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+              <circle cx="20" cy="20" r="19" stroke-opacity=".55"/>
+              <path d="M20 11v17m-7-7 7 7 7-7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
           <div class="hero__ticker">
             <span>NEW DELHI, INDIA</span><span>2 YEARS PRODUCTION EXPERIENCE</span
             ><span>AAJNEETI CONNECT</span><span>OPEN TO OPPORTUNITIES</span>
@@ -166,7 +142,7 @@
               <h2 class="display-heading">
                 More Than<br />Just <em>Code.</em>
               </h2>
-              <img class="portrait-photo" src="assets/Akhil.png" alt="Akhil Patyal" loading="lazy" />
+              <img class="portrait-photo" width="1117" height="1408" decoding="async" src="assets/Akhil.png" alt="Akhil Patyal" loading="lazy" />
             </div>
             <div class="about__copy">
               <p class="about__statement">
@@ -616,8 +592,7 @@
       </div>
       <div class="custom-cursor" aria-hidden="true">VIEW<br />PROJECT</div>
       <div class="form-toast" role="status" aria-live="polite"></div>
-    </div>
-    </template>
+    </div>
   </body>
 </html>
 
