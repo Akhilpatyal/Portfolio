@@ -2,13 +2,11 @@
 (() => {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const shell = document.querySelector('.site-shell');
-  const loader = document.querySelector('.loader');
   const typewriter = document.querySelector('[data-typewriter]');
   const typewriterPhrases = ['Digital Experiences', 'Web Experiences', 'Scalable Products', 'Creative Interfaces'];
   let typewriterPhraseIndex = 0;
   let typewriterTimer = null;
   let typewriterStarted = false;
-  document.body.classList.add('is-loading');
 
   // Keep project assets and destinations editable in each article's data attributes.
   document.querySelectorAll('.project[data-project]').forEach((project) => {
@@ -37,9 +35,10 @@
     if (visual && imagePath) {
       const image = document.createElement('img');
       image.className = 'project-image';
-      image.src = imagePath;
+      image.decoding = "async";
       image.alt = `${project.dataset.project} project preview`;
       image.loading = 'lazy';
+      image.src = imagePath;
       visual.prepend(image);
       visual.classList.add('has-image');
       visual.setAttribute('aria-label', `${project.dataset.project} project preview`);
@@ -126,19 +125,8 @@
     if (shell.classList.contains('is-visible')) startTypewriter();
   });
 
-  const revealSite = () => {
-    shell.classList.add('is-visible');
-    loader?.classList.add('is-done');
-    document.body.classList.remove('is-loading');
-    startTypewriter();
-    animateHero();
-    window.setTimeout(() => loader?.remove(), 1100);
-  };
-
   function animateHero() {
     if (prefersReduced || !window.gsap) return;
-    gsap.from('.hero__title > span:not(.visually-hidden)', { yPercent: 110, opacity: 0, duration: 1.1, stagger: .13, delay: .2, ease: 'power4.out' });
-    gsap.from('.hero__intro, .hero__actions, .scroll-cue', { y: 18, opacity: 0, duration: .8, stagger: .12, delay: .65, ease: 'power3.out' });
     if (window.ScrollTrigger) {
       gsap.registerPlugin(ScrollTrigger);
       gsap.to('.hero__title', { yPercent: 12, scale: .93, opacity: .28, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
@@ -168,36 +156,29 @@
     }
   }
 
-  if (prefersReduced || !window.gsap) {
-    revealSite();
-  } else {
-    let progress = { value: 0 };
-    gsap.to(progress, { value: 100, duration: 1.05, ease: 'power2.inOut', onUpdate: () => {
-      const count = document.querySelector('.loader__count');
-      const bar = document.querySelector('.loader__rule span');
-      if (count) count.textContent = String(Math.round(progress.value)).padStart(2, '0');
-      if (bar) bar.style.width = `${progress.value}%`;
-    }, onComplete: revealSite });
-  }
+  startTypewriter();
 
-  // Lenis and ScrollTrigger share one animation frame and one scroll source.
-  if (!prefersReduced && window.Lenis) {
-    const lenis = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: .9 });
-    if (window.gsap && window.ScrollTrigger) {
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add((time) => lenis.raf(time * 1000));
-      gsap.ticker.lagSmoothing(0);
-      window.addEventListener('resize', () => ScrollTrigger.refresh());
-    } else {
-      const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
-      requestAnimationFrame(raf);
+  // Native links work immediately, including while the motion bundle loads.
+  if (!prefersReduced) {
+    const intent = new AbortController();
+    const enableMotion = async () => {
+      intent.abort();
+      const { gsap, ScrollTrigger, Lenis } = await import('./src/motion.js');
+      Object.assign(window, { gsap, ScrollTrigger });
+      animateHero();
+      const lenis = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: .9 });      lenis.on('scroll', ScrollTrigger.update);      gsap.ticker.add((time) => lenis.raf(time * 1000));      gsap.ticker.lagSmoothing(0);      window.addEventListener('resize', () => ScrollTrigger.refresh());
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          const target = document.getElementById(link.hash.slice(1));
+          if (!target || event.defaultPrevented) return;
+          event.preventDefault();
+          lenis.scrollTo(target, { offset: -65 });
+        });
+      });
+    };
+    for (const event of ['pointerdown', 'wheel', 'keydown', 'scroll']) {
+      window.addEventListener(event, enableMotion, { passive: true, signal: intent.signal });
     }
-    document.querySelectorAll('a[href^="#"]').forEach((link) => link.addEventListener('click', (event) => {
-      const target = document.querySelector(link.getAttribute('href'));
-      if (!target) return;
-      event.preventDefault();
-      lenis.scrollTo(target, { offset: -65 });
-    }));
   }
 
   const menuButton = document.querySelector('.menu-toggle');
@@ -333,8 +314,6 @@
 
   window.addEventListener('load', () => {
     if (window.ScrollTrigger) ScrollTrigger.refresh();
-    // Failsafe for CDN delays or script errors; never trap the visitor behind the loader.
-    window.setTimeout(() => { if (!shell.classList.contains('is-visible')) revealSite(); }, 2400);
   }, { once: true });
 })();
 
