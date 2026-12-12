@@ -340,3 +340,8 @@ body{background:#070707;color:#f5f4f1}
 .expertise .expertise-item__number{color:#6f6c66}
 
 @media(prefers-reduced-motion:reduce){.project__visual,.footer__links a{transition:none}}
+
+/* --- 15. Hero: rounded bottom corners, so it reads as a card on the page --- */
+/* .hero already has overflow:hidden, so the ticker's corners get clipped too.
+   The page background behind is --paper, which is what shows in the cutaway. */
+.hero{border-bottom-left-radius:clamp(26px,3.4vw,56px);border-bottom-right-radius:clamp(26px,3.4vw,56px)}
