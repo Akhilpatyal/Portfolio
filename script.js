@@ -145,6 +145,22 @@
       gsap.utils.toArray('.section-kicker, .display-heading, .about__copy, .expertise-item, .project, .certificate-card, .certificates__intro, .timeline-item, .contact__main').forEach((el) => {
         gsap.from(el, { y: 28, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
       });
+      // Hero sits flat against the top of the page; its bottom corners round
+      // off as you scroll away from it. CSS keeps the full radius as the
+      // default, so no-JS and reduced-motion visitors still get the shape.
+      const heroEl = document.querySelector('.hero');
+      if (heroEl) {
+        const fullRadius = () => Math.min(120, Math.max(40, window.innerWidth * 0.07));
+        const grow = { t: 0 };
+        const paint = () => heroEl.style.setProperty('--hero-radius', (grow.t * fullRadius()).toFixed(1) + 'px');
+        paint();
+        gsap.to(grow, {
+          t: 1,
+          ease: 'none',
+          onUpdate: paint,
+          scrollTrigger: { trigger: '.hero', start: 'top top', end: '45% top', scrub: .5 },
+        });
+      }
       gsap.to('.timeline__line i', { height: '100%', ease: 'none', scrollTrigger: { trigger: '.timeline', start: 'top 72%', end: 'bottom 65%', scrub: true } });
       gsap.utils.toArray('.project__visual').forEach((visual) => {
         gsap.fromTo(visual, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)', duration: .9, ease: 'power3.out', scrollTrigger: { trigger: visual, start: 'top 88%', once: true } });
