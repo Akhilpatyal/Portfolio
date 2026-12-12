@@ -283,22 +283,6 @@
   // Pointer parallax and magnetic button response are desktop-only.
   const hero = document.querySelector('.hero');
   if (!prefersReduced && matchMedia('(pointer:fine)').matches) {
-    hero?.addEventListener('pointerdown', (event) => {
-      if (event.button !== 0) return;
-      const bounds = hero.getBoundingClientRect();
-      const burst = document.createElement('span');
-      burst.className = 'hero-burst';
-      burst.style.left = `${event.clientX - bounds.left}px`;
-      burst.style.top = `${event.clientY - bounds.top}px`;
-      for (let index = 0; index < 10; index += 1) {
-        const ray = document.createElement('i');
-        ray.style.setProperty('--ray', `${index * 36}deg`);
-        ray.style.animationDelay = `${index * 12}ms`;
-        burst.append(ray);
-      }
-      hero.append(burst);
-      window.setTimeout(() => burst.remove(), 850);
-    });
     hero?.addEventListener('pointermove', (event) => {
       const bounds = hero.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / bounds.width - .5;
