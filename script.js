@@ -121,7 +121,7 @@
     let aim = null;
     let running = false;
 
-    const enabled = () => window.matchMedia('(min-width: 768px)').matches;
+    const enabled = () => window.matchMedia('(min-width: 1024px)').matches;
 
     const READOUT = 168;
     let centreY = 0;
@@ -137,10 +137,16 @@
       centreY = (h - READOUT) / 2;
       // Room for half a tile at every extreme, so nothing clips out of the
       // section or slides under the fixed header.
-      radiusX = Math.max(140, Math.min(w * 0.5 - tileW * 0.6, 460));
-      radiusY = Math.max(110, Math.min(centreY - tileH * 0.62, 300));
+      perspective = Math.max(900, w * 0.8);
+      // Perspective magnifies the near side, so the radius that fits must be
+      // solved against the largest scale it will produce, not against 1.
+      // Three passes is plenty for this to settle.
+      for (let pass = 0; pass < 3; pass += 1) {
+        const peak = perspective / Math.max(1, perspective - (radiusX + radiusY) / 2);
+        radiusX = Math.max(130, Math.min((w * 0.5) / peak - tileW * 0.55, 460));
+        radiusY = Math.max(100, Math.min(centreY / peak - tileH * 0.55, 300));
+      }
       radius = (radiusX + radiusY) / 2;
-      perspective = Math.max(820, w * 0.78);
     };
 
     const render = () => {
