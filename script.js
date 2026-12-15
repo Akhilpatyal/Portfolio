@@ -47,7 +47,7 @@
 
     if (visual?.classList.contains('project-site-preview')) {
       const startPagePreview = () => {
-        if (!project.matches(':hover') && !project.contains(document.activeElement)) return;
+        if (!visual.matches(':hover') && !project.classList.contains('is-active')) return;
         const image = visual.querySelector('.project-image');
         if (!image?.naturalHeight) return;
         const travel = Math.max(0, image.getBoundingClientRect().height - visual.getBoundingClientRect().height);
@@ -62,12 +62,12 @@
         if (image?.complete) startPagePreview();
         else image?.addEventListener('load', startPagePreview, { once: true });
       };
-      // The preview card is pointer-transparent on desktop so it cannot steal
-      // hover from the row beneath it, so the row drives the preview.
-      project.addEventListener('pointerenter', requestPagePreview);
-      project.addEventListener('pointerleave', stopPagePreview);
-      project.addEventListener('focusin', requestPagePreview);
-      project.addEventListener('focusout', stopPagePreview);
+      visual.addEventListener('pointerenter', requestPagePreview);
+      visual.addEventListener('pointerleave', stopPagePreview);
+      visual.addEventListener('focusin', requestPagePreview);
+      visual.addEventListener('focusout', stopPagePreview);
+      project.addEventListener('project:activate', requestPagePreview);
+      project.addEventListener('project:deactivate', stopPagePreview);
     }
 
     const links = project.querySelector('.project__links');
@@ -89,80 +89,186 @@
     if (!links.children.length) links.remove();
   });
 
-  // Work index: the preview card tracks the pointer, clamped so it never
-  // leaves the list. Keyboard focus parks it beside the focused row instead.
-  // The transform is set here rather than in CSS because GSAP leaves an inline
-  // transform on each row, which makes the row — not .work-index — the
-  // containing block; measuring against the card's real offsetParent is
-  // correct either way.
-  const workIndex = document.querySelector('.work-index');
-  if (workIndex) {
-    const fine = window.matchMedia('(hover: hover) and (min-width: 1001px)');
-    const place = (card, clientX, clientY) => {
-      const parent = card.offsetParent || workIndex;
-      const parentBox = parent.getBoundingClientRect();
-      const indexBox = workIndex.getBoundingClientRect();
-      const halfWidth = card.offsetWidth / 2;
-      const halfHeight = card.offsetHeight / 2;
-      const x = Math.min(
-        Math.max(clientX, indexBox.left + halfWidth + 10),
-        Math.max(indexBox.left + halfWidth + 10, indexBox.right - halfWidth - 10),
-      );
-      const y = Math.min(
-        Math.max(clientY, indexBox.top + halfHeight + 10),
-        Math.max(indexBox.top + halfHeight + 10, indexBox.bottom - halfHeight - 10),
-      );
-      card.style.transform = `translate3d(${x - parentBox.left - halfWidth}px, ${y - parentBox.top - halfHeight}px, 0)`;
+  // Work: a draggable 3D gallery. Points sit on a Fibonacci sphere; each frame
+  // they are rotated, projected, and written to the tile as a flat translate +
+  // scale, so tiles always face the viewer while the cloud spins behind them.
+  const globe = document.querySelector('.work-globe');
+  if (globe && !prefersReduced) {
+    const tiles = [...globe.querySelectorAll('.project')]
+      .map((article) => ({ article, visual: article.querySelector('.project__visual') }))
+      .filter((tile) => tile.visual);
+    const count = tiles.length;
+    const GOLDEN = Math.PI * (1 + Math.sqrt(5));
+    const points = tiles.map((_, i) => {
+      const y = 1 - ((i + 0.5) * 2) / count;
+      const ring = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = GOLDEN * i;
+      return { x: Math.cos(theta) * ring, y, z: Math.sin(theta) * ring };
+    });
+
+    const IDLE_SPIN = 0.0024;
+    let rotX = -0.12;
+    let rotY = 0;
+    let velX = 0;
+    let velY = 0;
+    let radius = 260;
+    let perspective = 1000;
+    let dragging = false;
+    let paused = false;
+    let lastX = 0;
+    let lastY = 0;
+    let travelled = 0;
+    let aim = null;
+    let running = false;
+
+    const enabled = () => window.matchMedia('(min-width: 768px)').matches;
+
+    const READOUT = 168;
+    let centreY = 0;
+    let radiusX = 300;
+    let radiusY = 200;
+    // An ellipsoid rather than a sphere: the section is far wider than it is
+    // tall, and a sphere sized to fit the height leaves the width empty.
+    const measure = () => {
+      const w = globe.clientWidth;
+      const h = globe.clientHeight;
+      const tileW = tiles[0].visual.offsetWidth || 210;
+      const tileH = tiles[0].visual.offsetHeight || 150;
+      centreY = (h - READOUT) / 2;
+      // Room for half a tile at every extreme, so nothing clips out of the
+      // section or slides under the fixed header.
+      radiusX = Math.max(140, Math.min(w * 0.5 - tileW * 0.6, 460));
+      radiusY = Math.max(110, Math.min(centreY - tileH * 0.62, 300));
+      radius = (radiusX + radiusY) / 2;
+      perspective = Math.max(820, w * 0.78);
     };
-    workIndex.querySelectorAll('.project').forEach((row) => {
-      const card = row.querySelector('.project__visual');
-      if (!card) return;
-      let frame = 0;
-      let nextX = 0;
-      let nextY = 0;
-      let lastX = null;
-      let settle = 0;
-      // Swing the card into the direction of travel and let it fall back level
-      // once the pointer stops, so it trails the cursor instead of pinning to it.
-      const flush = () => {
-        frame = 0;
-        if (lastX !== null) {
-          const swing = Math.max(-13, Math.min(13, (nextX - lastX) * 0.55));
-          card.style.rotate = `${swing.toFixed(2)}deg`;
-          window.clearTimeout(settle);
-          settle = window.setTimeout(() => { card.style.rotate = '0deg'; }, 110);
-        }
-        lastX = nextX;
-        place(card, nextX, nextY);
-      };
-      const queue = (clientX, clientY) => {
-        if (!fine.matches) return;
-        nextX = clientX;
-        nextY = clientY;
-        if (!frame) frame = window.requestAnimationFrame(flush);
-      };
-      row.addEventListener('pointerenter', (event) => {
-        if (event.pointerType !== 'mouse') return;
-        lastX = null;
-        card.style.rotate = '0deg';
-        place(card, event.clientX, event.clientY);
+
+    const render = () => {
+      const cy = Math.cos(rotY);
+      const sy = Math.sin(rotY);
+      const cx = Math.cos(rotX);
+      const sx = Math.sin(rotX);
+      tiles.forEach((tile, i) => {
+        const p = points[i];
+        const x = p.x * cy + p.z * sy;
+        const zy = p.z * cy - p.x * sy;
+        const y = p.y * cx - zy * sx;
+        const z = p.y * sx + zy * cx;
+        const depth = z * radius;
+        const scale = perspective / (perspective - depth);
+        tile.visual.style.transform =
+          `translate3d(${(x * radiusX * scale).toFixed(1)}px, ${(centreY + y * radiusY * scale).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        tile.visual.style.opacity = (0.32 + 0.68 * ((z + 1) / 2)).toFixed(3);
+        tile.visual.style.zIndex = String(500 + Math.round(depth));
       });
-      row.addEventListener('pointerleave', () => {
-        window.clearTimeout(settle);
-        lastX = null;
-        card.style.rotate = '0deg';
+    };
+
+    const tick = () => {
+      if (!running) return;
+      if (aim) {
+        rotY += (aim.y - rotY) * 0.12;
+        rotX += (aim.x - rotX) * 0.12;
+        if (Math.abs(aim.y - rotY) < 0.002 && Math.abs(aim.x - rotX) < 0.002) aim = null;
+      } else if (!dragging) {
+        rotY += velY + (paused ? 0 : IDLE_SPIN);
+        rotX += velX;
+        velY *= 0.94;
+        velX *= 0.9;
+      }
+      rotX = Math.max(-0.62, Math.min(0.62, rotX));
+      render();
+      window.requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (running || !enabled()) return;
+      running = true;
+      measure();
+      window.requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      running = false;
+      tiles.forEach((tile) => {
+        tile.visual.style.transform = '';
+        tile.visual.style.opacity = '';
+        tile.visual.style.zIndex = '';
       });
-      row.addEventListener('pointermove', (event) => {
-        if (event.pointerType === 'mouse') queue(event.clientX, event.clientY);
+    };
+
+    // Turn the sphere so a given tile faces the viewer (used by keyboard focus).
+    const faceTile = (i) => {
+      const p = points[i];
+      const flat = Math.sqrt(p.x * p.x + p.z * p.z);
+      aim = { y: -Math.atan2(p.x, p.z), x: Math.atan2(p.y, flat || 1e-6) };
+    };
+
+    const setActive = (tile) => {
+      tiles.forEach((other) => {
+        const on = other === tile;
+        if (other.article.classList.contains('is-active') === on) return;
+        other.article.classList.toggle('is-active', on);
+        other.article.dispatchEvent(new CustomEvent(on ? 'project:activate' : 'project:deactivate'));
       });
-      row.addEventListener('focusin', () => {
-        if (!fine.matches) return;
-        const box = row.getBoundingClientRect();
-        // Park it over the empty middle of the row, so it never covers the
-        // link that just took focus.
-        place(card, box.left + box.width * 0.5, box.top + box.height / 2);
+      paused = Boolean(tile);
+      globe.classList.toggle('has-active', Boolean(tile));
+    };
+
+    tiles.forEach((tile, i) => {
+      tile.visual.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse' && enabled()) setActive(tile);
+      });
+      tile.visual.addEventListener('pointerleave', (event) => {
+        if (event.pointerType === 'mouse' && enabled()) setActive(null);
+      });
+      tile.visual.addEventListener('focusin', () => {
+        if (!enabled()) return;
+        setActive(tile);
+        faceTile(i);
+      });
+      tile.visual.addEventListener('blur', () => { if (enabled()) setActive(null); }, true);
+      // A drag that ends on a tile must not also open the project.
+      tile.visual.addEventListener('click', (event) => {
+        if (travelled > 9) { event.preventDefault(); event.stopPropagation(); }
       });
     });
+
+    globe.addEventListener('pointerdown', (event) => {
+      if (!enabled() || event.button) return;
+      dragging = true;
+      travelled = 0;
+      lastX = event.clientX;
+      lastY = event.clientY;
+      aim = null;
+      globe.classList.add('is-dragging');
+      globe.setPointerCapture?.(event.pointerId);
+    });
+    globe.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+      const dx = event.clientX - lastX;
+      const dy = event.clientY - lastY;
+      lastX = event.clientX;
+      lastY = event.clientY;
+      travelled += Math.abs(dx) + Math.abs(dy);
+      rotY += dx * 0.0052;
+      rotX += dy * 0.0032;
+      velY = dx * 0.0052;
+      velX = dy * 0.0032;
+    });
+    const endDrag = (event) => {
+      if (!dragging) return;
+      dragging = false;
+      globe.classList.remove('is-dragging');
+      globe.releasePointerCapture?.(event.pointerId);
+      window.setTimeout(() => { travelled = 0; }, 0);
+    };
+    globe.addEventListener('pointerup', endDrag);
+    globe.addEventListener('pointercancel', endDrag);
+
+    const sync = () => {
+      if (enabled()) { measure(); start(); } else { stop(); }
+    };
+    window.addEventListener('resize', sync);
+    sync();
   }
 
   function startTypewriter() {
