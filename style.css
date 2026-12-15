@@ -395,3 +395,37 @@ html{scroll-padding-top:65px}
 @media(max-width:760px){
   .footer .footer__main{grid-template-columns:1fr;gap:32px}
 }
+
+/* --- 16. Work: a numbered index whose preview card tracks the pointer on
+   desktop, and stacks into full-width panels on touch and narrow screens.
+   Rows are position:static so the card can be placed against .work-index,
+   which is what the --pointer-* values are measured from. --- */
+.work-index{position:relative;margin-top:clamp(38px,4.5vw,64px);border-top:1px solid #2b2724}
+.work-index .project{position:static;display:grid;grid-template-columns:clamp(42px,4.6vw,78px) minmax(0,1fr) clamp(140px,16vw,215px) clamp(86px,9vw,124px);align-items:start;gap:clamp(14px,2.2vw,38px);padding:clamp(24px,3vw,44px) 0;border-bottom:1px solid #2b2724}
+.work-index .project__index{font:500 11px/1 var(--body);letter-spacing:.14em;color:#8d8880;padding-top:.65em}
+.work-index .project h3{font:500 clamp(29px,4.3vw,64px)/1 var(--display);letter-spacing:-.055em;margin:0;color:var(--paper);transition:color .4s var(--ease),transform .55s var(--ease)}
+.work-index .project p.project__description{font-size:13px;line-height:1.75;color:#aaa8a3;max-width:46ch;margin:14px 0 0;transition:transform .55s var(--ease)}
+.work-index .project__meta{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin:0;padding-top:.55em;font-size:10px;letter-spacing:.1em;line-height:1.6;color:#8d8880}
+.work-index .project__links{margin:0;padding-top:.45em;justify-content:flex-start}
+.work-index .project:hover h3,.work-index .project:focus-within h3{color:var(--accent);transform:translateX(clamp(6px,.8vw,14px))}
+.work-index .project:hover p.project__description,.work-index .project:focus-within p.project__description{transform:translateX(clamp(6px,.8vw,14px))}
+
+@media (hover: hover) and (min-width: 1001px){
+  .work-index .project__visual{position:absolute;left:0;top:0;z-index:6;width:clamp(300px,26vw,430px);height:clamp(205px,18vw,292px);opacity:0;pointer-events:none;scale:.9;transition:opacity .4s var(--ease),transform .6s var(--ease),scale .6s var(--ease);will-change:transform}
+  .work-index .project:hover .project__visual,.work-index .project:focus-within .project__visual{opacity:1;scale:1}
+  .work-index .project__visual:hover>*:not(.visual-label):not(.project-visit){transform:none}
+}
+
+/* Touch and narrow: B — each project becomes its own stacked panel. */
+@media (hover: none), (max-width: 1000px){
+  .work-index .project{grid-template-columns:minmax(0,1fr);gap:0;padding:clamp(26px,5vw,38px) 0}
+  .work-index .project__visual{position:relative;opacity:1;width:auto;height:clamp(230px,58vw,400px);margin:0 0 20px;order:-1;transform:none!important;scale:1}
+  .work-index .project__index{padding:0 0 10px}
+  .work-index .project__meta{flex-direction:row;justify-content:space-between;align-items:flex-end;gap:16px;padding-top:16px;width:100%}
+  .work-index .project__links{padding-top:16px}
+  .work-index .project p.project__description{max-width:none}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .work-index .project h3,.work-index .project p.project__description,.work-index .project__visual{transition:opacity .2s linear}
+}
