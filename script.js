@@ -120,7 +120,21 @@
       let frame = 0;
       let nextX = 0;
       let nextY = 0;
-      const flush = () => { frame = 0; place(card, nextX, nextY); };
+      let lastX = null;
+      let settle = 0;
+      // Swing the card into the direction of travel and let it fall back level
+      // once the pointer stops, so it trails the cursor instead of pinning to it.
+      const flush = () => {
+        frame = 0;
+        if (lastX !== null) {
+          const swing = Math.max(-13, Math.min(13, (nextX - lastX) * 0.55));
+          card.style.rotate = `${swing.toFixed(2)}deg`;
+          window.clearTimeout(settle);
+          settle = window.setTimeout(() => { card.style.rotate = '0deg'; }, 110);
+        }
+        lastX = nextX;
+        place(card, nextX, nextY);
+      };
       const queue = (clientX, clientY) => {
         if (!fine.matches) return;
         nextX = clientX;
@@ -128,7 +142,15 @@
         if (!frame) frame = window.requestAnimationFrame(flush);
       };
       row.addEventListener('pointerenter', (event) => {
-        if (event.pointerType === 'mouse') place(card, event.clientX, event.clientY);
+        if (event.pointerType !== 'mouse') return;
+        lastX = null;
+        card.style.rotate = '0deg';
+        place(card, event.clientX, event.clientY);
+      });
+      row.addEventListener('pointerleave', () => {
+        window.clearTimeout(settle);
+        lastX = null;
+        card.style.rotate = '0deg';
       });
       row.addEventListener('pointermove', (event) => {
         if (event.pointerType === 'mouse') queue(event.clientX, event.clientY);

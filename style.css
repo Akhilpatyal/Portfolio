@@ -411,7 +411,7 @@ html{scroll-padding-top:65px}
 .work-index .project:hover p.project__description,.work-index .project:focus-within p.project__description{transform:translateX(clamp(6px,.8vw,14px))}
 
 @media (hover: hover) and (min-width: 1001px){
-  .work-index .project__visual{position:absolute;left:0;top:0;z-index:6;width:clamp(300px,26vw,430px);height:clamp(205px,18vw,292px);opacity:0;pointer-events:none;scale:.9;transition:opacity .4s var(--ease),transform .6s var(--ease),scale .6s var(--ease);will-change:transform}
+  .work-index .project__visual{position:absolute;left:0;top:0;z-index:6;width:clamp(300px,26vw,430px);height:clamp(205px,18vw,292px);opacity:0;pointer-events:none;scale:.9;rotate:0deg;transition:opacity .4s var(--ease),transform .62s var(--ease),scale .6s var(--ease),rotate .5s var(--ease);will-change:transform,rotate}
   .work-index .project:hover .project__visual,.work-index .project:focus-within .project__visual{opacity:1;scale:1}
   .work-index .project__visual:hover>*:not(.visual-label):not(.project-visit){transform:none}
 }
@@ -419,7 +419,7 @@ html{scroll-padding-top:65px}
 /* Touch and narrow: B — each project becomes its own stacked panel. */
 @media (hover: none), (max-width: 1000px){
   .work-index .project{grid-template-columns:minmax(0,1fr);gap:0;padding:clamp(26px,5vw,38px) 0}
-  .work-index .project__visual{position:relative;opacity:1;width:auto;height:clamp(230px,58vw,400px);margin:0 0 20px;order:-1;transform:none!important;scale:1}
+  .work-index .project__visual{position:relative;opacity:1;width:auto;height:clamp(230px,58vw,400px);margin:0 0 20px;order:-1;transform:none!important;scale:1;rotate:0deg!important}
   .work-index .project__index{padding:0 0 10px}
   .work-index .project__meta{flex-direction:row;justify-content:space-between;align-items:flex-end;gap:16px;padding-top:16px;width:100%}
   .work-index .project__links{padding-top:16px}
@@ -428,4 +428,5 @@ html{scroll-padding-top:65px}
 
 @media (prefers-reduced-motion: reduce){
   .work-index .project h3,.work-index .project p.project__description,.work-index .project__visual{transition:opacity .2s linear}
+  .work-index .project__visual{rotate:0deg!important}
 }
