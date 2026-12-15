@@ -47,7 +47,7 @@
 
     if (visual?.classList.contains('project-site-preview')) {
       const startPagePreview = () => {
-        if (!visual.matches(':hover') && !visual.contains(document.activeElement)) return;
+        if (!project.matches(':hover') && !project.contains(document.activeElement)) return;
         const image = visual.querySelector('.project-image');
         if (!image?.naturalHeight) return;
         const travel = Math.max(0, image.getBoundingClientRect().height - visual.getBoundingClientRect().height);
@@ -62,10 +62,12 @@
         if (image?.complete) startPagePreview();
         else image?.addEventListener('load', startPagePreview, { once: true });
       };
-      visual.addEventListener('pointerenter', requestPagePreview);
-      visual.addEventListener('pointerleave', stopPagePreview);
-      visual.addEventListener('focusin', requestPagePreview);
-      visual.addEventListener('focusout', stopPagePreview);
+      // The preview card is pointer-transparent on desktop so it cannot steal
+      // hover from the row beneath it, so the row drives the preview.
+      project.addEventListener('pointerenter', requestPagePreview);
+      project.addEventListener('pointerleave', stopPagePreview);
+      project.addEventListener('focusin', requestPagePreview);
+      project.addEventListener('focusout', stopPagePreview);
     }
 
     const links = project.querySelector('.project__links');
@@ -86,6 +88,60 @@
     });
     if (!links.children.length) links.remove();
   });
+
+  // Work index: the preview card tracks the pointer, clamped so it never
+  // leaves the list. Keyboard focus parks it beside the focused row instead.
+  // The transform is set here rather than in CSS because GSAP leaves an inline
+  // transform on each row, which makes the row — not .work-index — the
+  // containing block; measuring against the card's real offsetParent is
+  // correct either way.
+  const workIndex = document.querySelector('.work-index');
+  if (workIndex) {
+    const fine = window.matchMedia('(hover: hover) and (min-width: 1001px)');
+    const place = (card, clientX, clientY) => {
+      const parent = card.offsetParent || workIndex;
+      const parentBox = parent.getBoundingClientRect();
+      const indexBox = workIndex.getBoundingClientRect();
+      const halfWidth = card.offsetWidth / 2;
+      const halfHeight = card.offsetHeight / 2;
+      const x = Math.min(
+        Math.max(clientX, indexBox.left + halfWidth + 10),
+        Math.max(indexBox.left + halfWidth + 10, indexBox.right - halfWidth - 10),
+      );
+      const y = Math.min(
+        Math.max(clientY, indexBox.top + halfHeight + 10),
+        Math.max(indexBox.top + halfHeight + 10, indexBox.bottom - halfHeight - 10),
+      );
+      card.style.transform = `translate3d(${x - parentBox.left - halfWidth}px, ${y - parentBox.top - halfHeight}px, 0)`;
+    };
+    workIndex.querySelectorAll('.project').forEach((row) => {
+      const card = row.querySelector('.project__visual');
+      if (!card) return;
+      let frame = 0;
+      let nextX = 0;
+      let nextY = 0;
+      const flush = () => { frame = 0; place(card, nextX, nextY); };
+      const queue = (clientX, clientY) => {
+        if (!fine.matches) return;
+        nextX = clientX;
+        nextY = clientY;
+        if (!frame) frame = window.requestAnimationFrame(flush);
+      };
+      row.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse') place(card, event.clientX, event.clientY);
+      });
+      row.addEventListener('pointermove', (event) => {
+        if (event.pointerType === 'mouse') queue(event.clientX, event.clientY);
+      });
+      row.addEventListener('focusin', () => {
+        if (!fine.matches) return;
+        const box = row.getBoundingClientRect();
+        // Park it over the empty middle of the row, so it never covers the
+        // link that just took focus.
+        place(card, box.left + box.width * 0.5, box.top + box.height / 2);
+      });
+    });
+  }
 
   function startTypewriter() {
     if (!typewriter || prefersReduced || typewriterStarted) return;
@@ -166,7 +222,11 @@
       const { gsap, ScrollTrigger, Lenis } = await import('./src/motion.js');
       Object.assign(window, { gsap, ScrollTrigger });
       animateHero();
-      const lenis = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: .9 });      lenis.on('scroll', ScrollTrigger.update);      gsap.ticker.add((time) => lenis.raf(time * 1000));      gsap.ticker.lagSmoothing(0);      window.addEventListener('resize', () => ScrollTrigger.refresh());
+      const lenis = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: .9 });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+      window.addEventListener('resize', () => ScrollTrigger.refresh());
       document.querySelectorAll('a[href^="#"]').forEach((link) => {
         link.addEventListener('click', (event) => {
           const target = document.getElementById(link.hash.slice(1));
